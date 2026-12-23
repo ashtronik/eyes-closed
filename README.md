@@ -25,7 +25,7 @@ To run the AI shopper, copy `.env.example` to `.env` and add a free Groq key and
 
 ```bash
 npm run agent -- rehearse        # no AI: tests the connection to Sentry
-npm run agent -- broken fixed    # one real try in each shop, at most 19 AI calls each
+npm run agent -- broken fixed    # one real try in each shop, at most 25 AI calls each
 npm run agent -- resend          # sends any trace Sentry did not get
 npm run runs                     # puts the new runs on the site
 ```
@@ -51,7 +51,7 @@ There is no Sentry package here. `agent/sentry.mjs` builds the spans and sends t
 - An AI is not a blind person, and no blind person has tested this yet. Test with people who use screen readers.
 - The checker finds common faults, not all of them. It does not look inside frames.
 - The broken shop can be finished by luck. We never say it is impossible.
-- Few AI tries have been made. The site shows the count of every finished try, good or bad.
+- Few AI tries have been made. The site shows the count of every finished try, good or bad. The first four had a limit of 19 steps. That was too few: one try in the fixed shop was stopped one key before placing the order. Later tries, in both shops, get 25.
 - The practice-site result on the Watch page (`evidence/`) is weak. On the fixed version the AI finished 3 of 3 tries in 6 steps each. On the broken version none of 3 had finished after 12 or 13 steps, but those tries were cut off when our free AI calls ran out, so we can't say they never would have. Four earlier setups also failed on the fixed version.
 - The bookmark button needs a computer. It was tested in Chromium, not in Safari or Firefox.
 

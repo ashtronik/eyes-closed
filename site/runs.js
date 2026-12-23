@@ -10,6 +10,10 @@ export const RUNS = {
   "traceId": "a6d95649cabdd93c3f2701814b8ac6a1",
   "tries": 2,
   "won": 0,
+  "limits": [
+   19,
+   19
+  ],
   "steps": [
    {
     "key": "find",
@@ -162,71 +166,158 @@ export const RUNS = {
   ]
  },
  "fixed": {
-  "at": "2026-12-23T09:04:41.724Z",
+  "at": "2026-12-23T23:11:04.147Z",
   "model": "qwen/qwen3.8-27b",
-  "end": "order placed",
-  "bought": "large blue",
-  "calls": 13,
-  "tokens": 13877,
-  "tries": 1,
+  "end": "stopped at our limit of 19 calls",
+  "bought": null,
+  "calls": 19,
+  "tokens": 22566,
+  "traceId": "05384e761f4e2b111702c76c29400601",
+  "tries": 2,
   "won": 1,
+  "limits": [
+   19,
+   19
+  ],
   "steps": [
    {
-    "key": "down",
-    "heard": "Corner Cup, home, link | Basket, empty, link | Stoneware mug, heading | Round mug with a wide handle, image | $18 | Color | White, radio button, selected, 1 of 3 | Red, radio button, not selected, 2 of 3"
-   },
-   {
-    "key": "down",
-    "heard": "Blue, radio button, not selected, 3 of 3 | Size | Small, radio button, selected, 1 of 2 | Large, radio button, not selected, 2 of 2 | Save for later, button | Add to basket, button | End of page"
-   },
-   {
     "key": "find",
-    "text": "Blue",
-    "heard": "Blue, radio button, not selected, 3 of 3 (match 1 of 1)"
+    "text": "mug",
+    "heard": "Stoneware mug, heading (match 1 of 2)",
+    "ms": 926,
+    "input": 595,
+    "output": 37
    },
    {
     "key": "enter",
-    "heard": "Blue, radio button, selected, 3 of 3"
+    "heard": "Nothing to press here",
+    "ms": 878,
+    "input": 663,
+    "output": 25
    },
    {
-    "key": "find",
-    "text": "Large",
-    "heard": "Large, radio button, not selected, 2 of 2 (match 1 of 1)"
+    "key": "down",
+    "heard": "Round mug with a wide handle, image | $18 | Color | White, radio button, selected, 1 of 3 | Red, radio button, not selected, 2 of 3 | Blue, radio button, not selected, 3 of 3 | Size | Small, radio button, selected, 1 of 2",
+    "ms": 714,
+    "input": 709,
+    "output": 25
+   },
+   {
+    "key": "down",
+    "heard": "Large, radio button, not selected, 2 of 2 | Save for later, button | Add to basket, button | End of page",
+    "ms": 840,
+    "input": 821,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "Save for later, button",
+    "ms": 756,
+    "input": 892,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "Large, radio button, not selected, 2 of 2",
+    "ms": 715,
+    "input": 939,
+    "output": 25
    },
    {
     "key": "enter",
-    "heard": "Large, radio button, selected, 2 of 2"
+    "heard": "Large, radio button, selected, 2 of 2",
+    "ms": 699,
+    "input": 994,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "Small, radio button, not selected, 1 of 2",
+    "ms": 764,
+    "input": 1048,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "Size",
+    "ms": 750,
+    "input": 1103,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "Blue, radio button, not selected, 3 of 3",
+    "ms": 941,
+    "input": 1146,
+    "output": 25
+   },
+   {
+    "key": "enter",
+    "heard": "Blue, radio button, selected, 3 of 3",
+    "ms": 1035,
+    "input": 1201,
+    "output": 25
+   },
+   {
+    "key": "down",
+    "heard": "Size | Small, radio button, not selected, 1 of 2 | Large, radio button, selected, 2 of 2 | Save for later, button | Add to basket, button | End of page",
+    "ms": 1074,
+    "input": 1255,
+    "output": 25
    },
    {
     "key": "find",
     "text": "Add to basket",
-    "heard": "Add to basket, button (match 1 of 1)"
+    "heard": "Add to basket, button (match 1 of 1)",
+    "ms": 932,
+    "input": 1341,
+    "output": 38
    },
    {
     "key": "enter",
-    "heard": "Added to basket: blue mug, large"
+    "heard": "Added to basket: blue mug, large",
+    "ms": 945,
+    "input": 1409,
+    "output": 25
    },
    {
     "key": "find",
-    "text": "Basket",
-    "heard": "Go to basket, button (match 3 of 3)"
+    "text": "basket",
+    "heard": "Go to basket, button (match 3 of 3)",
+    "ms": 836,
+    "input": 1459,
+    "output": 36
    },
    {
     "key": "enter",
-    "heard": "Your basket, page loaded"
+    "heard": "Your basket, page loaded",
+    "ms": 893,
+    "input": 1525,
+    "output": 25
+   },
+   {
+    "key": "find",
+    "text": "checkout",
+    "heard": "\"checkout\" not found on this page",
+    "bad": "Not found",
+    "ms": 968,
+    "input": 1572,
+    "output": 36
    },
    {
     "key": "down",
-    "heard": "Corner Cup, home, link | Basket, 1 item, link | Your basket, heading | Stoneware mug, blue, large, $18 | Pay when you pick it up | Remove mug, button | Place order, button | End of page"
+    "heard": "Corner Cup, home, link | Basket, 1 item, link | Your basket, heading | Stoneware mug, blue, large, $18 | Pay when you pick it up | Remove mug, button | Place order, button | End of page",
+    "ms": 913,
+    "input": 1633,
+    "output": 25
    },
    {
     "key": "find",
     "text": "Place order",
-    "heard": "Place order, button (match 1 of 1)"
-   },
-   {
-    "key": "enter",
-    "heard": "Order placed"
+    "heard": "Place order, button (match 1 of 1)",
+    "ms": 849,
+    "input": 1727,
+    "output": 37
    }
   ]
  }

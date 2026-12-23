@@ -1,5 +1,5 @@
 // The AI shopper. It gets the words a screen reader says, and nothing else.
-//   npm run agent -- fixed          one try in the fixed shop (at most 19 AI calls)
+//   npm run agent -- fixed          one try in the fixed shop (at most 25 AI calls)
 //   npm run agent -- broken fixed   one try in each
 //   npm run agent -- rehearse       no AI: follows a set list of keys and sends the trace, to test Sentry
 //   npm run agent -- resend         sends traces that Sentry did not get the first time
@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { act, fresh, fault, isRight, AI_KEYS } from '../site/shop.js';
 import { newTrace, send, readDsn } from './sentry.mjs';
 
-export const CAP = 19;
+export const CAP = 25; // was 19 until December 24, 2026: a good try in the fixed shop needs about 20
 const MODEL = 'qwen/qwen3.8-27b', AGENT = 'Mug shopper', GAP = 9000;
 const RUNS = new URL('../runs/', import.meta.url), WAITING = new URL('../runs/unsent/', import.meta.url), SENT = new URL('../runs/sent/', import.meta.url);
 const SYS = 'You use a website the way a blind person does. You cannot see it; you only get the words a screen reader says. Job: in this shop, buy one large blue mug and place the order. Use the press tool, one key at a time, and listen before the next key. When you hear that the order is placed, use the finished tool. If the page does not tell you what you need to know, do not guess: use the stuck tool.';
@@ -80,7 +80,7 @@ export async function shopOnce(shop, { ask = askGroq, gap = GAP, environment = '
     if (s.done) { end = 'order placed'; break; }
   }
   const bought = s.done ? `${s.done.size} ${s.done.color}` : null, right = isRight(s);
-  const run = { id, at: at.toISOString(), model, shop, end, bought, right, calls, input, output, traceId: trace.traceId, steps };
+  const run = { id, at: at.toISOString(), model, shop, limit: CAP, end, bought, right, calls, input, output, traceId: trace.traceId, steps };
   const result = `${end}. Bought: ${bought || 'nothing'}`;
   return { run, trace: trace.finish({
     'gen_ai.request.model': model, 'gen_ai.response.model': model, 'gen_ai.provider.name': model === 'no-ai' ? 'none' : 'groq', 'gen_ai.usage.input_tokens': input, 'gen_ai.usage.output_tokens': output, 'gen_ai.usage.total_tokens': input + output,

@@ -76,7 +76,8 @@ for(const v in RUNS){const s=fresh();let before='';RUN[v]=RUNS[v].steps.filter(x
 const DAY=t=>new Date(t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
 const NUM=['no','one','two','three','four','five','six','seven','eight','nine'],num=n=>NUM[n]??n;
 const TRIES=v=>{const{won,tries}=RUNS[v];return `${v} shop, right mug ${tries===1?(won?'in its only try':'not bought in its only try'):`in ${num(won).replace('no','none')} of ${num(tries)} tries`}`};
-$('#wnote').textContent=`Real runs, the latest from ${DAY(RUNS.broken.at)}. All tries so far: ${TRIES('broken')}, ${TRIES('fixed')}. That is a small test, not a score.`;
+const LIMITS=[...RUNS.broken.limits,...RUNS.fixed.limits],TOP=Math.max(...LIMITS),SHORT=LIMITS.filter(x=>x<TOP).length;
+$('#wnote').textContent=`Real runs, the latest from ${DAY([RUNS.broken.at,RUNS.fixed.at].sort().at(-1))}. All tries so far: ${TRIES('broken')}, ${TRIES('fixed')}. ${SHORT?`We stopped the first ${num(SHORT)} at ${Math.min(...LIMITS)} steps, and later ones at ${TOP}. `:''}That is a small test, not a score.`;
 const did=r=>({next:'Pressed Down arrow',up:'Pressed Up arrow',tab:'Pressed Tab',shift_tab:'Pressed Shift and Tab',heading:'Pressed H',enter:'Pressed Enter',down:'Read the next few things',find:`Searched for “${r.q}”`,stuck:'Said it was stuck',finished:'Said it was finished'})[r.k]||'Pressed an unknown key';
 const heardBy=r=>r.said?(r.why||'Nothing'):r.heard==='(silence)'?'(silence)':r.heard.replace(/ \(match .*\)$/,'').split(' | ').map(x=>`“${x.replace(/"/g,'')}”`).join(', ');
 

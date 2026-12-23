@@ -8,7 +8,7 @@ export function collect(dir) {
   for (const shop of ['broken', 'fixed']) {
     const mine = real.filter((r) => r.shop === shop), last = mine.at(-1);
     if (!last) throw new Error(`no saved run for the ${shop} shop`);
-    out[shop] = { at: last.at, model: last.model, end: last.end, bought: last.bought, calls: last.calls, tokens: last.tokens ?? last.input + last.output, traceId: last.traceId, tries: mine.length, won: mine.filter((r) => r.right).length, steps: last.steps };
+    out[shop] = { at: last.at, model: last.model, end: last.end, bought: last.bought, calls: last.calls, tokens: last.tokens ?? last.input + last.output, traceId: last.traceId, tries: mine.length, won: mine.filter((r) => r.right).length, limits: mine.map((r) => r.limit ?? 19), steps: last.steps };
   }
   return out;
 }
