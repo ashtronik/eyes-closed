@@ -26,7 +26,7 @@ const WANT = ['bare', 'combo', 'glyph', 'icon', 'inform', 'noalt', 'svg'];
 test('the checker in a real browser', { skip: CHROME ? false : 'no Chrome found', timeout: 50000 }, async (t) => {
   const strict = http.createServer((q, r) => { r.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:; require-trusted-types-for 'script'; trusted-types 'none'" }); r.end(PAGE); });
   await Promise.all([server, strict].map((s) => new Promise((r) => s.listen(0, '127.0.0.1', r))));
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eyes-')), chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--use-mock-keychain', '--no-sandbox', 'about:blank'], { stdio: 'ignore' });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eyes-')), chrome = spawn(CHROME, ['--headless=new', '--mute-audio', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--use-mock-keychain', '--no-sandbox', 'about:blank'], { stdio: 'ignore' });
   let ws;
   t.after(() => { ws?.close(); chrome.kill(); server.close(); strict.close(); server.closeAllConnections(); strict.closeAllConnections(); });
   const nap = (ms) => new Promise((r) => setTimeout(r, ms)), port = await (async () => { for (let i = 0; i < 80; i++) { try { return fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch { await nap(200); } } throw new Error('Chrome did not start'); })();
@@ -34,6 +34,7 @@ test('the checker in a real browser', { skip: CHROME ? false : 'no Chrome found'
   ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((r) => { ws.onopen = r; });
   let id = 0; const waiting = new Map(); ws.onmessage = (m) => { const j = JSON.parse(m.data); waiting.get(j.id)?.(j); };
   const cdp = (method, params = {}) => new Promise((r) => { waiting.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
+  await cdp('Page.enable'); await cdp('Page.addScriptToEvaluateOnNewDocument', { source: 'window.speechSynthesis&&(speechSynthesis.speak=()=>{})' }); // tests never talk out loud
   const run = async (expression) => { const r = (await cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result; assert.ok(!r.exceptionDetails, r.exceptionDetails?.exception?.description); return r.result.value; };
   const open = async (url) => { await cdp('Page.navigate', { url }); for (let i = 0; i < 60; i++) { if (await run(`location.href.startsWith(${JSON.stringify(url)})&&document.readyState==='complete'`)) return; await nap(100); } throw new Error('page did not load'); };
 
