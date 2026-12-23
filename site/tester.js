@@ -4,13 +4,13 @@
 export function tester(w, code) {
   const live = !code, d = live ? w.document : new DOMParser().parseFromString(code, 'text/html');
   if (live && w.__eyesClosed) { w.__eyesClosed(); return; }
-  const css = (e, p) => w.getComputedStyle(e, p), tidy = (s) => (s || '').replace(/\s+/g, ' ').trim();
+  const css = (e, p) => w.getComputedStyle(e, p), tidy = (s) => (s || '').replace(/[\s\uE000-\uF8FF\u200B-\u200D\uFEFF]+/g, ' ').trim(); /* icon-font letters can't be said */
   const OFF = '[hidden],script,style,template,noscript,[style*="display:none" i],[style*="display: none" i]';
   const gone = (e) => live ? css(e).display === 'none' || css(e).visibility === 'hidden' : e.matches(OFF);
   const hidden = (e) => { if (e.closest('[aria-hidden=true],[inert],noscript')) return true; return live ? !e.checkVisibility({ visibilityProperty: true }) : !!e.closest(OFF); };
   const inner = (e) => {
     let s = [...e.childNodes].map((n) => n.nodeType === 3 ? n.textContent : n.nodeType !== 1 || n.getAttribute('aria-hidden') === 'true' || /^(SCRIPT|STYLE)$/.test(n.tagName) || gone(n) ? '' : tidy(n.getAttribute('aria-label')) || (n.tagName === 'IMG' ? n.alt : n.tagName.toLowerCase() === 'svg' ? n.querySelector('title')?.textContent || '' : inner(n))).join(' ');
-    if (live && !tidy(s)) for (const p of ['::before', '::after']) { const c = css(e, p).content; if (/^".*[a-z]{2}/i.test(c)) s += c.slice(1, -1); }
+    if (live && !tidy(s)) for (const p of ['::before', '::after']) { const c = css(e, p).content; if (/^"/.test(c)) s += c.split('" / "').pop().replace(/^"|"$/g, ''); }
     return s;
   };
   const nameOf = (e) => {
@@ -18,6 +18,7 @@ export function tester(w, code) {
     const s = tidy(by ? by.split(/\s+/).map((i) => root.getElementById?.(i)?.textContent || '').join(' ') : '') || tidy(e.getAttribute('aria-label'));
     if (s) return s;
     if (e.matches('input,select,textarea')) return tidy([...(e.labels || [])].map(inner).join(' ')) || (/^(submit|reset)$/.test(e.type) ? e.value || e.type : e.type === 'button' ? e.value : e.type === 'image' ? tidy(e.alt) : '') || tidy(e.title) || tidy(e.placeholder);
+    if (/^(combobox|textbox|searchbox)$/.test(e.getAttribute('role'))) return tidy(e.title) || tidy(e.getAttribute('aria-placeholder')); /* its text is what was chosen, not its label */
     return (e.tagName === 'IMG' ? tidy(e.alt) : tidy(inner(e))) || tidy(e.title);
   };
   const ROLES = { button: 'button', link: 'link', checkbox: 'checkbox', radio: 'radio button', tab: 'tab', menuitem: 'menu item', switch: 'switch', combobox: 'box to choose from', textbox: 'box to type in', searchbox: 'box to type in', heading: 'heading', img: 'image' };
@@ -32,9 +33,12 @@ export function tester(w, code) {
   };
   const FILE = /\.(jpe?g|png|webp|gif|svg|avif)$|^(img|dsc|image)[_-]?\d+$/i;
 
+  /* an open pop-up window blocks the rest of the page, for people and for us */
+  const popup = () => live ? [...d.querySelectorAll('dialog:modal')].pop() : null;
+
   function scan() {
     const items = [], faults = [], add = (kind, e) => faults.push({ kind, e }), seen = [];
-    (function walk(root) { for (const e of root.querySelectorAll('*')) { if (e.tagName === 'EYES-CLOSED') continue; seen.push(e); if (e.shadowRoot) walk(e.shadowRoot); } })(d.body);
+    (function walk(root) { for (const e of root.querySelectorAll('*')) { if (e.tagName === 'EYES-CLOSED') continue; seen.push(e); if (e.shadowRoot) walk(e.shadowRoot); } })(popup() || d.body);
     let inside = null;
     /* a form with a box named "closest" or "matches" hides those functions from us: skip that form, not the page */
     const look = (e) => {
@@ -64,7 +68,7 @@ export function tester(w, code) {
       items.push({ e, name, role });
     };
     for (const e of seen) try { look(e); } catch {}
-    if (items.length && (live || /<body/i.test(code)) && !items.some((i) => i.role === 'heading')) faults.push({ kind: 'nohead', e: null });
+    if (items.length && (live || /<body/i.test(code)) && !popup() && !items.some((i) => i.role === 'heading')) faults.push({ kind: 'nohead', e: null });
     return { items, faults };
   }
 
@@ -122,6 +126,8 @@ textarea{font:14px/1.5 ui-monospace,Menlo,monospace;width:100%;height:150px;padd
   root.adoptedStyleSheets = [sheet];
   const synth = w.speechSynthesis, ac = new w.AbortController(), silent = [];
   let voice = true, mode = 'idle', items = [], at = -1, cap, box = null, ask = null, steps = 0, ringed = null, busy = false;
+  const lift = () => { try { host.hidePopover(); } catch {} try { host.showPopover(); } catch {} };
+  const dock = () => { const p = popup() || d.documentElement; if (host.parentNode === p) return; const f = root.activeElement; p.append(host); lift(); f?.focus(); };
   const ring = h('div', { class: 'ring' });
   const say = (t) => { if (cap) cap.textContent = t || '(silence)'; try { synth.cancel(); if (t && voice) { const u = new w.SpeechSynthesisUtterance(t); u.lang = d.documentElement.lang || 'en-US'; synth.speak(u); } } catch {} };
   const put = (...k) => root.replaceChildren(...k);
@@ -165,7 +171,7 @@ textarea{font:14px/1.5 ui-monospace,Menlo,monospace;width:100%;height:150px;padd
     const mo = new w.MutationObserver((l) => { moved += l.length; }); mo.observe(d.body, { childList: true, subtree: true, characterData: true, attributes: true });
     e.click();
     setTimeout(() => {
-      busy = false; mo.disconnect(); if (mode !== 'run') return; const now = talk().filter((t) => t && !was.includes(t)); items = scan().items; const j = items.findIndex((x) => x.e === e), f = d.activeElement !== foc && d.activeElement !== host && items.findIndex((x) => x.e === d.activeElement); at = j >= 0 ? j : Math.min(at, items.length - 1);
+      busy = false; mo.disconnect(); const landed = d.activeElement; dock(); if (mode !== 'run') return; const now = talk().filter((t) => t && !was.includes(t)); items = scan().items; const j = items.findIndex((x) => x.e === e), f = landed !== foc && landed !== host && items.findIndex((x) => x.e === landed); at = j >= 0 ? j : Math.min(at, items.length - 1);
       if (now.length) return say(now.join('. ')); if (f !== false && f >= 0) return go(f); if (j >= 0 && words(items[j]) !== old) return say(words(items[j]));
       if (moved) silent.push({ kind: 'silent', e }); say('');
     }, 700);
@@ -187,7 +193,7 @@ textarea{font:14px/1.5 ui-monospace,Menlo,monospace;width:100%;height:150px;padd
   function mark(e) { ringed = e; e.scrollIntoView({ block: w.innerWidth < 760 ? 'start' : 'center' }); const r = e.getBoundingClientRect(); side(r.left + r.width / 2 > w.innerWidth / 2 ? 'left' : 'right'); draw(); }
   function draw() { if (!ringed || mode !== 'end') return; const r = ringed.getBoundingClientRect(); ring.style.cssText = `display:${ringed.isConnected && r.width + r.height ? 'block' : 'none'};left:${r.left - 8}px;top:${r.top - 8}px;width:${r.width + 16}px;height:${r.height + 16}px`; }
   const on = (t, f) => w.addEventListener(t, f, { capture: true, signal: ac.signal, passive: false });
-  on('scroll', draw); on('resize', draw);
+  on('scroll', draw); on('resize', draw); on('close', () => setTimeout(dock));
   on('keydown', (e) => {
     const mine = e.composedPath()[0], inBox = box && mine === box; if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); return mode === 'run' ? results() : close(); }
     if (mode !== 'run') return; e.stopImmediatePropagation(); if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -195,5 +201,5 @@ textarea{font:14px/1.5 ui-monospace,Menlo,monospace;width:100%;height:150px;padd
     const k = { ArrowDown: 'next', ArrowUp: 'prev', h: 'h', H: 'h', Enter: 'enter', Tab: e.shiftKey ? 'stab' : 'tab' }[e.key]; if (!k) return;
     if (k === 'enter' && mine.closest?.('.bar')) return; e.preventDefault(); if (!e.repeat || k !== 'enter') key2(k);
   });
-  w.__eyesClosed = close; d.documentElement.append(host); intro();
+  w.__eyesClosed = close; host.setAttribute('popover', 'manual'); dock(); intro();
 }
