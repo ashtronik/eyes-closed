@@ -80,7 +80,7 @@ $('#wnote').textContent=`Real runs, the latest from ${DAY(RUNS.broken.at)}. All 
 const did=r=>({next:'Pressed Down arrow',up:'Pressed Up arrow',tab:'Pressed Tab',shift_tab:'Pressed Shift and Tab',heading:'Pressed H',enter:'Pressed Enter',down:'Read the next few things',find:`Searched for “${r.q}”`,stuck:'Said it was stuck',finished:'Said it was finished'})[r.k]||'Pressed an unknown key';
 const heardBy=r=>r.said?(r.why||'Nothing'):r.heard==='(silence)'?'(silence)':r.heard.replace(/ \(match .*\)$/,'').split(' | ').map(x=>`“${x.replace(/"/g,'')}”`).join(', ');
 
-const WHYEND=v=>{const r=RUNS[v];return r.bought?`Asked for a large blue mug and bought a ${r.bought} one`:/limit/.test(r.end)?`We stopped it after ${r.calls} tries at our limit`:/stuck/.test(r.end)?'It said it was stuck and stopped':'It stopped before ordering'};
+const WHYEND=v=>{const r=RUNS[v];return r.bought?`Asked for a large blue mug and bought a ${r.bought} one`:/limit/.test(r.end)?`We stopped it at our limit of ${r.calls} steps`:/stuck/.test(r.end)?'It said it was stuck and stopped':'It stopped before ordering'};
 let W='broken',at=0,timer=0;
 function drawWatch(list){
  const R=RUN[W],r=R[at];$$('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===W));
