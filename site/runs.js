@@ -1,92 +1,163 @@
 // Made by "npm run runs" from the files in runs/. Don't edit by hand.
 export const RUNS = {
  "broken": {
-  "at": "2026-12-23T09:08:17.600Z",
+  "at": "2026-12-23T15:45:21.887Z",
   "model": "qwen/qwen3.8-27b",
   "end": "stopped at our limit of 19 calls",
   "bought": null,
   "calls": 19,
-  "tokens": 21966,
-  "tries": 1,
+  "tokens": 22020,
+  "traceId": "a6d95649cabdd93c3f2701814b8ac6a1",
+  "tries": 2,
   "won": 0,
   "steps": [
    {
     "key": "find",
     "text": "mug",
-    "heard": "Stoneware mug (match 1 of 1)"
+    "heard": "Stoneware mug (match 1 of 1)",
+    "ms": 1131,
+    "input": 595,
+    "output": 37
    },
    {
     "key": "enter",
-    "heard": "(silence)"
+    "heard": "(silence)",
+    "ms": 743,
+    "input": 661,
+    "output": 25
    },
    {
     "key": "down",
-    "heard": "IMG_4471, image | $18 | Color | radio button, selected, 1 of 3 | radio button, not selected, 2 of 3 | radio button, not selected, 3 of 3 | Size | Small, radio button, selected, 1 of 2"
+    "heard": "IMG_4471, image | $18 | Color | radio button, selected, 1 of 3 | radio button, not selected, 2 of 3 | radio button, not selected, 3 of 3 | Size | Small, radio button, selected, 1 of 2",
+    "bad": "No name",
+    "ms": 802,
+    "input": 707,
+    "output": 25
    },
    {
     "key": "find",
     "text": "blue",
-    "heard": "\"blue\" not found on this page"
+    "heard": "\"blue\" not found on this page",
+    "bad": "Not found",
+    "ms": 850,
+    "input": 813,
+    "output": 36
    },
    {
     "key": "down",
-    "heard": "Large, radio button, not selected, 2 of 2 | button | button | End of page"
+    "heard": "Large, radio button, not selected, 2 of 2 | button | button | End of page",
+    "bad": "No name",
+    "ms": 795,
+    "input": 874,
+    "output": 25
    },
    {
     "key": "up",
-    "heard": "button"
+    "heard": "button",
+    "bad": "No name",
+    "ms": 787,
+    "input": 937,
+    "output": 25
    },
    {
     "key": "up",
-    "heard": "Large, radio button, not selected, 2 of 2"
+    "heard": "Large, radio button, not selected, 2 of 2",
+    "ms": 911,
+    "input": 980,
+    "output": 25
    },
    {
     "key": "enter",
-    "heard": "Large, radio button, selected, 2 of 2"
+    "heard": "Large, radio button, selected, 2 of 2",
+    "ms": 885,
+    "input": 1035,
+    "output": 25
    },
    {
     "key": "up",
-    "heard": "Small, radio button, not selected, 1 of 2"
+    "heard": "Small, radio button, not selected, 1 of 2",
+    "ms": 2350,
+    "input": 1089,
+    "output": 25
    },
    {
     "key": "up",
-    "heard": "Size"
+    "heard": "Size",
+    "ms": 870,
+    "input": 1144,
+    "output": 25
    },
    {
     "key": "up",
-    "heard": "radio button, not selected, 3 of 3"
+    "heard": "radio button, not selected, 3 of 3",
+    "bad": "No name",
+    "ms": 820,
+    "input": 1187,
+    "output": 25
    },
    {
     "key": "up",
-    "heard": "radio button, not selected, 2 of 3"
+    "heard": "radio button, not selected, 2 of 3",
+    "bad": "No name",
+    "ms": 804,
+    "input": 1240,
+    "output": 25
    },
    {
-    "key": "up",
-    "heard": "radio button, selected, 1 of 3"
+    "key": "enter",
+    "heard": "radio button, selected, 2 of 3",
+    "bad": "No name",
+    "ms": 1007,
+    "input": 1293,
+    "output": 25
    },
    {
     "key": "down",
-    "heard": "radio button, not selected, 2 of 3 | radio button, not selected, 3 of 3 | Size | Small, radio button, not selected, 1 of 2 | Large, radio button, selected, 2 of 2 | button | button | End of page"
+    "heard": "radio button, not selected, 3 of 3 | Size | Small, radio button, not selected, 1 of 2 | Large, radio button, selected, 2 of 2 | button | button | End of page",
+    "bad": "No name",
+    "ms": 908,
+    "input": 1345,
+    "output": 25
    },
    {
     "key": "up",
-    "heard": "button"
+    "heard": "button",
+    "bad": "No name",
+    "ms": 1070,
+    "input": 1435,
+    "output": 25
    },
    {
     "key": "enter",
-    "heard": "(silence)"
+    "heard": "(silence)",
+    "bad": "Silence",
+    "ms": 965,
+    "input": 1478,
+    "output": 25
    },
    {
     "key": "down",
-    "heard": "button | End of page"
+    "heard": "button | End of page",
+    "bad": "No name",
+    "ms": 1475,
+    "input": 1524,
+    "output": 25
    },
    {
     "key": "up",
-    "heard": "button"
+    "heard": "button",
+    "bad": "No name",
+    "ms": 1874,
+    "input": 1571,
+    "output": 25
    },
    {
     "key": "enter",
-    "heard": "(silence)"
+    "heard": "(silence)",
+    "bad": "Silence",
+    "ms": 1460,
+    "input": 1614,
+    "output": 25
    }
   ]
  },
