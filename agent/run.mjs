@@ -9,7 +9,7 @@ import { newTrace, send, readDsn } from './sentry.mjs';
 
 export const CAP = 19;
 const MODEL = 'qwen/qwen3.8-27b', AGENT = 'Mug shopper', GAP = 9000;
-const RUNS = new URL('../runs/', import.meta.url), WAITING = new URL('../runs/unsent/', import.meta.url);
+const RUNS = new URL('../runs/', import.meta.url), WAITING = new URL('../runs/unsent/', import.meta.url), SENT = new URL('../runs/sent/', import.meta.url);
 const SYS = 'You use a website the way a blind person does. You cannot see it; you only get the words a screen reader says. Job: in this shop, buy one large blue mug and place the order. Use the press tool, one key at a time, and listen before the next key. When you hear that the order is placed, use the finished tool. If the page does not tell you what you need to know, do not guess: use the stuck tool.';
 const str = { type: 'string' };
 const tool = (name, description, properties, required) => ({ type: 'function', function: { name, description, parameters: { type: 'object', properties, required } } });
@@ -94,9 +94,12 @@ const SCRIPT = {
 };
 export const rehearsal = (shop) => { let i = 0; return async () => { const k = SCRIPT[shop][i++]; return { ok: true, status: 200, usage: { prompt_tokens: 0, completion_tokens: 0 }, finish: 'tool_calls', call: { id: `r${i}`, function: k ? { name: 'press', arguments: JSON.stringify({ key: k[0], ...(k[1] ? { text: k[1] } : {}) }) } : { name: 'stuck', arguments: '{"reason":"End of the rehearsal"}' } } }; }; };
 
+// The trace is saved first and only moved to runs/sent once Sentry has it, so a crash or a bad connection loses nothing.
 async function deliver(trace) {
-  try { await send(trace, process.env.SENTRY_DSN); console.log(`  trace sent to Sentry: ${trace.traceId}`); } catch (e) {
-    fs.mkdirSync(WAITING, { recursive: true }); fs.writeFileSync(new URL(`${trace.traceId}.json`, WAITING), JSON.stringify(trace));
+  const file = `${trace.traceId}.json`, from = new URL(file, WAITING);
+  fs.mkdirSync(WAITING, { recursive: true }); fs.mkdirSync(SENT, { recursive: true });
+  if (!fs.existsSync(from)) fs.writeFileSync(from, JSON.stringify(trace));
+  try { await send(trace, process.env.SENTRY_DSN); fs.renameSync(from, new URL(file, SENT)); console.log(`  trace sent to Sentry: ${trace.traceId}`); } catch (e) {
     console.log(`  Sentry did not take the trace (${e.message}). Kept it; run "npm run agent -- resend" later.`); process.exitCode = 1;
   }
 }
@@ -108,7 +111,7 @@ async function main(args) {
   if (args.includes('resend')) {
     const files = fs.existsSync(WAITING) ? fs.readdirSync(WAITING).filter((f) => f.endsWith('.json')) : [];
     if (!files.length) console.log('Nothing is waiting to be sent.');
-    for (const f of files) { const u = new URL(f, WAITING); await send(JSON.parse(fs.readFileSync(u, 'utf8')), process.env.SENTRY_DSN); fs.unlinkSync(u); console.log('sent', f); }
+    for (const f of files) await deliver(JSON.parse(fs.readFileSync(new URL(f, WAITING), 'utf8')));
     return;
   }
   if (args.includes('rehearse')) {

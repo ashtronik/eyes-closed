@@ -5,8 +5,9 @@ export function tester(w, code) {
   const live = !code, d = live ? w.document : new DOMParser().parseFromString(code, 'text/html');
   if (live && w.__eyesClosed) { w.__eyesClosed(); return; }
   const css = (e, p) => w.getComputedStyle(e, p), tidy = (s) => (s || '').replace(/\s+/g, ' ').trim();
-  const gone = (e) => live ? css(e).display === 'none' || css(e).visibility === 'hidden' : e.matches('[hidden],script,style,template,noscript') || /display:\s*none/.test(e.getAttribute('style') || '');
-  const hidden = (e) => { if (e.closest('[aria-hidden=true],[inert],noscript')) return true; if (live) return !e.checkVisibility({ visibilityProperty: true }); for (let x = e; x; x = x.parentElement) if (gone(x)) return true; return false; };
+  const OFF = '[hidden],script,style,template,noscript,[style*="display:none" i],[style*="display: none" i]';
+  const gone = (e) => live ? css(e).display === 'none' || css(e).visibility === 'hidden' : e.matches(OFF);
+  const hidden = (e) => { if (e.closest('[aria-hidden=true],[inert],noscript')) return true; return live ? !e.checkVisibility({ visibilityProperty: true }) : !!e.closest(OFF); };
   const inner = (e) => {
     let s = [...e.childNodes].map((n) => n.nodeType === 3 ? n.textContent : n.nodeType !== 1 || n.getAttribute('aria-hidden') === 'true' || /^(SCRIPT|STYLE)$/.test(n.tagName) || gone(n) ? '' : tidy(n.getAttribute('aria-label')) || (n.tagName === 'IMG' ? n.alt : n.tagName.toLowerCase() === 'svg' ? n.querySelector('title')?.textContent || '' : inner(n))).join(' ');
     if (live && !tidy(s)) for (const p of ['::before', '::after']) { const c = css(e, p).content; if (/^".*[a-z]{2}/i.test(c)) s += c.slice(1, -1); }
@@ -21,7 +22,7 @@ export function tester(w, code) {
   };
   const ROLES = { button: 'button', link: 'link', checkbox: 'checkbox', radio: 'radio button', tab: 'tab', menuitem: 'menu item', switch: 'switch', combobox: 'box to choose from', textbox: 'box to type in', searchbox: 'box to type in', heading: 'heading', img: 'image' };
   const roleOf = (e) => {
-    const r = ROLES[e.getAttribute('role')], t = e.tagName; if (r) return r;
+    const r = ROLES[e.getAttribute('role')], t = String(e.tagName).toUpperCase(); if (r) return r;
     if (t === 'A') return e.hasAttribute('href') ? 'link' : '';
     if (t === 'BUTTON' || t === 'SUMMARY') return 'button';
     if (t === 'SELECT') return 'box to choose from';
@@ -35,8 +36,9 @@ export function tester(w, code) {
     const items = [], faults = [], add = (kind, e) => faults.push({ kind, e }), seen = [];
     (function walk(root) { for (const e of root.querySelectorAll('*')) { if (e.tagName === 'EYES-CLOSED') continue; seen.push(e); if (e.shadowRoot) walk(e.shadowRoot); } })(d.body);
     let inside = null;
-    for (const e of seen) {
-      if (inside?.contains(e)) continue;
+    /* a form with a box named "closest" or "matches" hides those functions from us: skip that form, not the page */
+    const look = (e) => {
+      if (inside?.contains(e)) return;
       const role = roleOf(e);
       if (!role) {
         if (e.hasAttribute('onclick') && !e.hasAttribute('tabindex') && !e.querySelector('a,button,input') && !e.closest('a,button,label') && !/^(BODY|LABEL)$/.test(e.tagName) && !hidden(e)) add('mouse', e);
@@ -45,22 +47,23 @@ export function tester(w, code) {
           const whole = ![...e.querySelectorAll('*')].some((x) => roleOf(x) || !/^(SPAN|B|STRONG|EM|I|SMALL|SUP|SUB|U|S|BR|WBR|TIME|ABBR|CODE|MARK)$/.test(x.tagName));
           items.push({ e, name: (whole ? tidy(inner(e)) : own).slice(0, 160), role: '' }); if (whole) inside = e;
         }
-        continue;
+        return;
       }
-      if (hidden(e)) continue;
+      if (hidden(e)) return;
       const name = nameOf(e);
       if (role === 'image') {
-        if (/^(presentation|none)$/.test(e.getAttribute('role'))) continue;
-        if (!name && !e.hasAttribute('alt')) { add('noalt', e); items.push({ e, name: (/^(data|blob):/.test(e.getAttribute('src')) ? '' : e.getAttribute('src') || '').split(/[?#]/)[0].split('/').pop().replace(/\.\w+$/, '').slice(0, 40), role }); continue; }
+        if (/^(presentation|none)$/.test(e.getAttribute('role'))) return;
+        if (!name && !e.hasAttribute('alt')) { add('noalt', e); items.push({ e, name: (/^(data|blob):/.test(e.getAttribute('src')) ? '' : e.getAttribute('src') || '').split(/[?#]/)[0].split('/').pop().replace(/\.\w+$/, '').slice(0, 40), role }); return; }
         if (FILE.test(name)) add('file', e);
         if (name) items.push({ e, name, role });
-        continue;
+        return;
       }
-      if (role === 'heading' && e.querySelector('a[href],button')) { if (!name) add('emptyhead', e); items.push({ e, name, role }); continue; }
+      if (role === 'heading' && e.querySelector('a[href],button')) { if (!name) add('emptyhead', e); items.push({ e, name, role }); return; }
       inside = e;
       if (!name) add(role === 'heading' ? 'emptyhead' : role === 'button' ? 'button' : role === 'link' ? 'link' : 'field', e);
       items.push({ e, name, role });
-    }
+    };
+    for (const e of seen) try { look(e); } catch {}
     if (items.length && (live || /<body/i.test(code)) && !items.some((i) => i.role === 'heading')) faults.push({ kind: 'nohead', e: null });
     return { items, faults };
   }

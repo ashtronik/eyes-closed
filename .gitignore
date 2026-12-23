@@ -3,5 +3,6 @@ node_modules/
 .env.*
 !.env.example
 runs/unsent/
+runs/sent/
 .DS_Store
 .vercel/

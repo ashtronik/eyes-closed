@@ -42,3 +42,7 @@ test('faults are blamed on the shop only when it is the shop', () => {
   assert.equal(fault('radio button, selected, 1 of 3'), 'No name'); assert.equal(fault('"blue" not found on this page'), 'Not found');
   assert.equal(fault('(silence)', 'button'), 'Silence'); assert.equal(fault('(silence)', 'button (match 1 of 3)'), 'Silence'); assert.equal(fault('(silence)', 'Stoneware mug (match 1 of 1)'), '', 'pressing plain text is not counted');
 });
+test('only a placed order for a large blue mug counts as right', () => {
+  for (const color of ['blue', 'red', 'white']) for (const size of ['small', 'large']) assert.equal(isRight({ done: { color, size } }), color === 'blue' && size === 'large');
+  assert.equal(isRight(fresh()), false); assert.equal(isRight({ ...fresh(), basket: { color: 'blue', size: 'large' } }), false);
+});
