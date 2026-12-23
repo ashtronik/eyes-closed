@@ -1,0 +1,149 @@
+{
+ "id": "2026-12-23-10-43-29-fixed",
+ "at": "2026-12-23T10:43:29.318Z",
+ "model": "qwen/qwen3.8-27b",
+ "shop": "fixed",
+ "end": "free AI calls used up",
+ "bought": null,
+ "right": false,
+ "calls": 19,
+ "input": 20072,
+ "output": 473,
+ "traceId": "625e624acd07e3d7757762c7d5624c83",
+ "steps": [
+  {
+   "key": "find",
+   "text": "mug",
+   "heard": "Stoneware mug, heading (match 1 of 2)",
+   "ms": 4817,
+   "input": 589,
+   "output": 37
+  },
+  {
+   "key": "enter",
+   "heard": "Nothing to press here",
+   "ms": 3080,
+   "input": 657,
+   "output": 25
+  },
+  {
+   "key": "down",
+   "heard": "Round mug with a wide handle, image | $18 | Color | White, radio button, selected, 1 of 3 | Red, radio button, not selected, 2 of 3 | Blue, radio button, not selected, 3 of 3 | Size | Small, radio button, selected, 1 of 2",
+   "ms": 1660,
+   "input": 703,
+   "output": 25
+  },
+  {
+   "key": "down",
+   "heard": "Large, radio button, not selected, 2 of 2 | Save for later, button | Add to basket, button | End of page",
+   "ms": 2279,
+   "input": 815,
+   "output": 25
+  },
+  {
+   "key": "up",
+   "heard": "Save for later, button",
+   "ms": 1597,
+   "input": 886,
+   "output": 25
+  },
+  {
+   "key": "up",
+   "heard": "Large, radio button, not selected, 2 of 2",
+   "ms": 2366,
+   "input": 933,
+   "output": 25
+  },
+  {
+   "key": "enter",
+   "heard": "Large, radio button, selected, 2 of 2",
+   "ms": 1856,
+   "input": 988,
+   "output": 25
+  },
+  {
+   "key": "up",
+   "heard": "Small, radio button, not selected, 1 of 2",
+   "ms": 1446,
+   "input": 1042,
+   "output": 25
+  },
+  {
+   "key": "up",
+   "heard": "Size",
+   "ms": 2065,
+   "input": 1097,
+   "output": 25
+  },
+  {
+   "key": "up",
+   "heard": "Blue, radio button, not selected, 3 of 3",
+   "ms": 1729,
+   "input": 1140,
+   "output": 25
+  },
+  {
+   "key": "enter",
+   "heard": "Blue, radio button, selected, 3 of 3",
+   "ms": 1646,
+   "input": 1195,
+   "output": 25
+  },
+  {
+   "key": "down",
+   "heard": "Size | Small, radio button, not selected, 1 of 2 | Large, radio button, selected, 2 of 2 | Save for later, button | Add to basket, button | End of page",
+   "ms": 2769,
+   "input": 1249,
+   "output": 25
+  },
+  {
+   "key": "up",
+   "heard": "Save for later, button",
+   "ms": 1758,
+   "input": 1335,
+   "output": 25
+  },
+  {
+   "key": "down",
+   "heard": "Add to basket, button | End of page",
+   "ms": 1446,
+   "input": 1382,
+   "output": 25
+  },
+  {
+   "key": "enter",
+   "heard": "Added to basket: blue mug, large",
+   "ms": 2510,
+   "input": 1433,
+   "output": 25
+  },
+  {
+   "key": "find",
+   "text": "basket",
+   "heard": "Go to basket, button (match 3 of 3)",
+   "ms": 2569,
+   "input": 1483,
+   "output": 36
+  },
+  {
+   "key": "enter",
+   "heard": "Your basket, page loaded",
+   "ms": 1995,
+   "input": 1549,
+   "output": 25
+  },
+  {
+   "key": "down",
+   "heard": "Corner Cup, home, link | Basket, 1 item, link | Your basket, heading | Stoneware mug, blue, large, $18 | Pay when you pick it up | Remove mug, button | Place order, button | End of page",
+   "ms": 2363,
+   "input": 1596,
+   "output": 25
+  },
+  {
+   "error": "Rate limit reached for model `qwen/qwen3.8-27b` service tier `on_demand` on requests per day (RPD): Limit 100, ",
+   "ms": 1485,
+   "input": 0,
+   "output": 0
+  }
+ ]
+}

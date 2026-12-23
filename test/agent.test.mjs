@@ -10,7 +10,7 @@ test('a finished run gives one parent and a pair of spans for every step', async
   const { run, trace } = await shopOnce('fixed', { ...quiet, ask: rehearsal('fixed') });
   assert.equal(run.right, true); assert.equal(run.calls, 10); assert.equal(trace.spans.length, 1 + 10 * 2);
   const [root, ...kids] = trace.spans; assert.equal(root.is_segment, true); assert.equal(root.status, 'ok'); assert.ok(!root.parent_span_id);
-  for (const k of kids) { assert.equal(k.parent_span_id, root.span_id); assert.equal(k.trace_id, root.trace_id); assert.ok(k.end_timestamp >= k.start_timestamp); }
+  for (const k of kids) { assert.equal(k.parent_span_id, root.span_id); assert.equal(k.trace_id, root.trace_id); assert.ok(k.end_timestamp - k.start_timestamp > 0.0009, 'Sentry hides steps of 0 ms'); assert.ok(k.end_timestamp <= root.end_timestamp); }
   assert.equal(new Set(trace.spans.map((x) => x.span_id)).size, trace.spans.length);
 });
 test('every span follows the format Sentry asks for', async () => {
@@ -32,6 +32,12 @@ test('an AI that never stops is stopped at the limit', async () => {
 test('free calls running out ends the run and is not blamed on the shop', async () => {
   const { run, trace } = await shopOnce('fixed', { ...quiet, ask: async () => ({ status: 429, retry: 500, usage: {}, error: 'limit' }) });
   assert.equal(run.calls, 1); assert.equal(run.end, 'free AI calls used up'); assert.equal(trace.spans[0].attributes['error.type'].value, 'rate_limited');
+});
+test('the messages use the shape Sentry reads, and an account ID never reaches a saved run', async () => {
+  const { trace } = await shopOnce('fixed', { ...quiet, ask: rehearsal('fixed') }), chat = trace.spans.filter((s) => s.name.startsWith('chat'))[1].attributes, read = (k) => JSON.parse(chat[k].value);
+  assert.equal(read('gen_ai.system_instructions')[0].type, 'text'); assert.equal(typeof read('gen_ai.output.messages')[0].parts[0].arguments, 'object'); assert.match(read('gen_ai.input.messages')[0].parts[0].content, /Blue/);
+  const { run } = await shopOnce('fixed', { ...quiet, ask: async () => ({ status: 429, retry: 500, usage: {}, error: 'Rate limit reached for model `m` in organization `org_abc` on requests' }) });
+  assert.ok(!JSON.stringify(run).includes('org_abc'));
 });
 test('dropped connections and nonsense answers do not crash it', async () => {
   let n = 0; const odd = [() => { throw new Error('dropped'); }, () => ({ status: 500, usage: {} }), () => ({ ...key('next'), call: { id: 'x', function: { name: 'press', arguments: '{bad' } } }), () => ({ ...key('next'), call: { id: 'x', function: { name: 'press', arguments: 'null' } } }), () => ({ ...key('next'), call: { id: 'x', function: { name: 'hack', arguments: '{}' } } })];

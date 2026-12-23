@@ -34,7 +34,7 @@ async function askGroq(messages) {
 
 export async function shopOnce(shop, { ask = askGroq, gap = GAP, environment = 'production', model = MODEL, log = console.log } = {}) {
   const at = new Date(), id = `${at.toISOString().slice(0, 19).replace(/[:T]/g, '-')}-${shop}`;
-  const s = fresh(), first = 'You are at the top of the shop page.';
+  const s = fresh(), first = 'Order one large blue mug. You are at the top of the shop page.';
   const messages = [{ role: 'system', content: SYS }, { role: 'user', content: first }], steps = [];
   const trace = newTrace({ agent: AGENT, conversation: `mug-${id}`, environment });
   let calls = 0, input = 0, output = 0, end = `stopped at our limit of ${CAP} calls`, crash = '', said = [{ role: 'user', parts: [text(first)] }];
@@ -49,14 +49,15 @@ export async function shopOnce(shop, { ask = askGroq, gap = GAP, environment = '
     if (a.call) try { args = JSON.parse(a.call.function.arguments) || {}; } catch { badArgs = true; }
     trace.child('chat', `chat ${model}`, t0 / 1000, t1 / 1000, {
       'gen_ai.provider.name': model === 'no-ai' ? 'none' : 'groq', 'gen_ai.request.model': model, 'gen_ai.response.model': a.model || model, 'gen_ai.response.id': a.id,
-      'gen_ai.response.finish_reasons': a.finish && [a.finish], 'gen_ai.request.temperature': 0.2, 'gen_ai.system_instructions': SYS,
-      'gen_ai.input.messages': said, 'gen_ai.output.messages': a.call && [{ role: 'assistant', parts: [{ type: 'tool_call', id: a.call.id, name: a.call.function.name, arguments: a.call.function.arguments }] }],
+      'gen_ai.response.finish_reasons': a.finish && [a.finish], 'gen_ai.request.temperature': 0.2, 'gen_ai.system_instructions': [text(SYS)], 'gen_ai.tool.definitions': TOOLS.map((t) => t.function),
+      'gen_ai.input.messages': said, 'gen_ai.output.messages': a.call && [{ role: 'assistant', parts: [{ type: 'tool_call', id: a.call.id, name: a.call.function.name, arguments: badArgs ? a.call.function.arguments : args }] }],
       'gen_ai.usage.input_tokens': inTok, 'gen_ai.usage.output_tokens': outTok, 'gen_ai.usage.total_tokens': inTok + outTok,
     }, a.call ? '' : a.status === 429 ? 'rate_limited' : 'no_tool_call');
     if (!a.call) {
-      const why = String(a.error || 'the AI gave no key').slice(0, 160);
+      const why = String(a.error || 'the AI gave no key').replace(/ in organization `[^`]*`/, '').slice(0, 160);
       steps.push({ error: why, ms: t1 - t0, input: inTok, output: outTok }); log(`  ${calls}. (${why})`);
       if (a.status === 401 || a.status === 403) { end = 'the AI service refused the key'; crash = 'refused_key'; break; }
+      if (a.status === 'short') { end = 'not enough free AI calls'; break; }
       if (a.status === 429) { if (a.retry > 70) { end = 'free AI calls used up'; crash = 'rate_limited'; break; } await pause(gap ? a.retry * 1000 : 0); }
       continue;
     }
@@ -75,7 +76,7 @@ export async function shopOnce(shop, { ask = askGroq, gap = GAP, environment = '
     steps.push({ key: args.key, ...(args.text ? { text: String(args.text).slice(0, 80) } : {}), heard, ...(bad ? { bad } : {}), ms: t1 - t0, input: inTok, output: outTok });
     log(`  ${calls}. ${args.key}${args.text ? ` "${args.text}"` : ''} -> ${heard}${bad ? `   [${bad}]` : ''}`);
     messages.push({ role: 'assistant', tool_calls: [a.call] }, { role: 'tool', tool_call_id: a.call.id, content: heard });
-    said = [{ role: 'tool', parts: [{ type: 'tool_call_response', id: a.call.id, name, response: heard }] }];
+    said = [{ role: 'tool', parts: [{ type: 'tool_call_response', id: a.call.id, name, content: heard }] }];
     if (s.done) { end = 'order placed'; break; }
   }
   const bought = s.done ? `${s.done.size} ${s.done.color}` : null, right = isRight(s);
@@ -115,14 +116,19 @@ async function main(args) {
     return;
   }
   if (args.includes('rehearse')) {
-    for (const shop of ['broken', 'fixed']) { console.log(`rehearsal, ${shop} shop (no AI)`); await deliver((await shopOnce(shop, { ask: rehearsal(shop), gap: 0, environment: 'rehearsal', model: 'no-ai' })).trace); }
+    for (const shop of ['broken', 'fixed']) { console.log(`rehearsal, ${shop} shop (no AI)`); const next = rehearsal(shop); await deliver((await shopOnce(shop, { ask: async () => { await pause(200); return next(); }, gap: 300, environment: 'rehearsal', model: 'no-ai' })).trace); }
     return;
   }
   if (!process.env.GROQ_API_KEY) throw new Error('GROQ_API_KEY is missing. Copy .env.example to .env and fill it in.');
   for (const shop of args) {
     console.log(`${shop} shop, at most ${CAP} AI calls`);
-    let left = NaN;
-    const { run, trace } = await shopOnce(shop, { ask: async (m) => { const a = await askGroq(m); if (!Number.isNaN(a.left)) left = a.left; return a; } });
+    let left = NaN, first = true;
+    const { run, trace } = await shopOnce(shop, { ask: async (m) => {
+      const a = await askGroq(m), start = first; first = false;
+      if (!Number.isNaN(a.left)) left = a.left;
+      return start && a.ok && left < CAP - 1 ? { status: 'short', usage: a.usage, error: 'not enough free AI calls' } : a;
+    } });
+    if (run.end === 'not enough free AI calls') { console.log(`  Stopped after one call: ${left} free calls left, and a full try can need ${CAP - 1} more. Nothing saved.`); process.exitCode = 1; break; }
     fs.mkdirSync(RUNS, { recursive: true }); fs.writeFileSync(new URL(`${run.id}.json`, RUNS), JSON.stringify(run, null, 1) + '\n');
     console.log(`  ${run.end} | bought ${run.bought || 'nothing'} | ${run.calls} calls | ${run.input + run.output} tokens | free calls left ${left}`);
     await deliver(trace);

@@ -34,8 +34,9 @@ export function newTrace({ agent, conversation, environment = 'production' }) {
   };
   return {
     traceId,
-    child(op, name, start, end, attrs, error) { spans.push(make(hex(8), rootId, op, name, start, end, attrs, error)); },
-    finish(attrs, error) { spans.unshift(make(rootId, null, 'invoke_agent', rootName, started, Date.now() / 1000, attrs, error)); return { traceId, environment, rootName, spans }; },
+    // Sentry's Transcript leaves out steps that last 0 ms, so a quicker step is rounded up to 1 ms.
+    child(op, name, start, end, attrs, error) { spans.push(make(hex(8), rootId, op, name, start, Math.max(end, start + 0.001), attrs, error)); },
+    finish(attrs, error) { spans.unshift(make(rootId, null, 'invoke_agent', rootName, started, Math.max(Date.now() / 1000, ...spans.map((s) => s.end_timestamp)), attrs, error)); return { traceId, environment, rootName, spans }; },
   };
 }
 
