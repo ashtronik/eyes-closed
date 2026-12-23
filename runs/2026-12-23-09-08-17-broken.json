@@ -1,0 +1,91 @@
+{
+ "id": "2026-12-23-09-08-17-broken",
+ "at": "2026-12-23T09:08:17.600Z",
+ "model": "qwen/qwen3.8-27b",
+ "shop": "broken",
+ "end": "stopped at our limit of 19 calls",
+ "bought": null,
+ "right": false,
+ "calls": 19,
+ "tokens": 21966,
+ "steps": [
+  {
+   "key": "find",
+   "text": "mug",
+   "heard": "Stoneware mug (match 1 of 1)"
+  },
+  {
+   "key": "enter",
+   "heard": "(silence)"
+  },
+  {
+   "key": "down",
+   "heard": "IMG_4471, image | $18 | Color | radio button, selected, 1 of 3 | radio button, not selected, 2 of 3 | radio button, not selected, 3 of 3 | Size | Small, radio button, selected, 1 of 2"
+  },
+  {
+   "key": "find",
+   "text": "blue",
+   "heard": "\"blue\" not found on this page"
+  },
+  {
+   "key": "down",
+   "heard": "Large, radio button, not selected, 2 of 2 | button | button | End of page"
+  },
+  {
+   "key": "up",
+   "heard": "button"
+  },
+  {
+   "key": "up",
+   "heard": "Large, radio button, not selected, 2 of 2"
+  },
+  {
+   "key": "enter",
+   "heard": "Large, radio button, selected, 2 of 2"
+  },
+  {
+   "key": "up",
+   "heard": "Small, radio button, not selected, 1 of 2"
+  },
+  {
+   "key": "up",
+   "heard": "Size"
+  },
+  {
+   "key": "up",
+   "heard": "radio button, not selected, 3 of 3"
+  },
+  {
+   "key": "up",
+   "heard": "radio button, not selected, 2 of 3"
+  },
+  {
+   "key": "up",
+   "heard": "radio button, selected, 1 of 3"
+  },
+  {
+   "key": "down",
+   "heard": "radio button, not selected, 2 of 3 | radio button, not selected, 3 of 3 | Size | Small, radio button, not selected, 1 of 2 | Large, radio button, selected, 2 of 2 | button | button | End of page"
+  },
+  {
+   "key": "up",
+   "heard": "button"
+  },
+  {
+   "key": "enter",
+   "heard": "(silence)"
+  },
+  {
+   "key": "down",
+   "heard": "button | End of page"
+  },
+  {
+   "key": "up",
+   "heard": "button"
+  },
+  {
+   "key": "enter",
+   "heard": "(silence)"
+  }
+ ]
+}

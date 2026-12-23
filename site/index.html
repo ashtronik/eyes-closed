@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eyes Closed: can people use your website without seeing it?</title>
+<meta name="description" content="Try to buy a mug by listening, the way many blind people shop. Then run the same test on your own website, free, and see what to fix.">
+<meta name="theme-color" content="#007f86">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#try"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="7" fill="#007f86"/><path d="M7 16c6 8 18 8 24 0M11 20l-3 4M19 22v6M27 20l3 4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>Eyes Closed</a>
+ <nav aria-label="Main"><a href="#try">Try it</a><a href="#watch">Watch</a><a href="#fix">Fix it</a><a href="#test">Your site</a><a href="#records">Records</a></nav>
+</div></header>
+
+<noscript><p class="wrap" style="padding-block:24px">This site needs JavaScript to hide the shop and read it aloud.</p></noscript>
+<main>
+<section class="view wrap" id="v-try">
+ <h1>Buy a mug with your eyes closed</h1>
+ <p class="lead">For people who make websites. Many blind people shop by listening to a voice and pressing keys. Try it yourself, hear where a badly made shop goes wrong, then test your own site the same way.</p>
+ <div class="bar"><div class="seg" role="group" aria-label="Which shop"><button data-v="broken">Broken shop</button><button data-v="fixed">Fixed shop</button></div>
+ <button class="btn" id="voice">Voice is on</button></div>
+ <div id="stage" tabindex="-1" role="region" aria-label="Practice screen"></div>
+ <div class="keys" id="keys">
+  <button data-k="prev">Back<kbd>↑</kbd></button><button data-k="next">Next<kbd>↓</kbd></button><button data-k="enter">Press it<kbd>Enter</kbd></button>
+ </div>
+ <p class="note" id="fast">Using a keyboard? Tab jumps to the next thing you can press, and H jumps to the next heading.</p>
+ <div class="after">
+  <div><h3>Two shops, one look</h3><p>The broken and fixed shops look exactly the same. Only what the voice says is different.</p></div>
+  <div><h3>No sign-up, nothing real</h3><p>There is no payment and nothing to type. Nothing you do here is saved.</p></div>
+  <div><h3>Already use a screen reader?</h3><p>Turn our voice off with the button above. Yours will read each step instead.</p></div>
+ </div>
+</section>
+
+<section class="view wrap" id="v-watch" hidden>
+ <h1>Now watch an AI try the same job</h1>
+ <p class="lead">The AI got your job: buy a large blue mug. It can’t see the shop, only the words a screen reader says. Press Play to follow it. The picture is for you.</p>
+ <div class="bar"><div class="seg" role="group" aria-label="Which run"><button data-w="broken">Broken shop</button><button data-w="fixed">Fixed shop</button></div><p class="note" id="wnote"></p></div>
+ <div class="watch"><div id="wshop"></div><div class="log"><ol id="log"></ol></div></div>
+ <div class="ctl"><button class="btn go" id="play">Play</button><button class="btn" id="sb">Step back</button><button class="btn" id="sf">Step forward</button><input type="range" id="scrub" min="0" aria-label="Step"></div>
+ <div class="outcome" id="outcome"></div>
+ <div class="proof"><div><h2>We tried this on a practice website first</h2><p>W3C, the group that writes web standards, has a practice website in a broken and a fixed version. We asked an AI to vote for a park on it, three times on each.</p><p class="note">Real results from our test on December 22, 2026. Three tries each is a small test.</p></div>
+ <div><div class="b"><h3>Fixed: finished 3 out of 3</h3><div style="width:43%;background:var(--green)">6 steps</div></div><div class="b"><h3>Broken: finished 0 out of 3</h3><div style="width:100%;background:var(--red)">12 to 14 steps, then stopped</div></div></div></div>
+</section>
+
+<section class="view wrap" id="v-fix" hidden>
+ <h1>What was wrong, and how to fix it</h1>
+ <p class="lead">These five faults made the broken shop so hard. Press the play buttons to hear each one before and after the fix. The shop looks the same both ways.</p>
+ <div id="faults"></div>
+ <p class="tryfix"><button class="btn go" id="tryfixed">Try the shop with all five fixed</button></p>
+ <div class="self"><h2>Does your site have these faults?</h2><p>Hide your own page, try to use it by listening, then see what to fix.</p><p style="margin-top:18px"><a class="btn go" href="#test">Test your site</a></p></div>
+</section>
+
+<section class="view wrap" id="v-test" hidden>
+ <h1>Now test your own site</h1>
+ <p class="lead">Save one button in your browser. Click it on any page of your site. The page is hidden, you use it by listening, then you see what to fix.</p>
+ <div class="save"><div><h2>Drag this to your bookmarks bar</h2><p>Can’t see the bar? Press Ctrl+Shift+B, or Command+Shift+B on a Mac. You need a computer for this, not a phone.</p></div><a class="btn go" id="bm" href="#test" draggable="true">Eyes Closed</a></div>
+ <div class="after how">
+  <div><h3>1. Open your site and click it</h3><p>Your page is covered. Do one real job using only the voice and the keys.</p></div>
+  <div><h3>2. See what went wrong</h3><p>Your page comes back with each fault pointed out and the code that fixes it.</p></div>
+  <div><h3>3. Fix it, or hand it over</h3><p>Don’t write code? Copy the list and paste it to the AI you build with.</p></div>
+ </div>
+ <div class="prac"><div class="bar"><h2>Try it here first</h2><button class="btn go" id="prun">Test this practice shop</button></div><p class="note">A small plant shop with common faults. Nothing in it is real.</p><iframe id="pf" title="Practice plant shop"></iframe></div>
+ <details class="dev paste"><summary>Is the button blocked on your site? Paste your code instead</summary><div><p>On your page, right-click and choose Inspect. Right-click the first line, choose Copy, then Copy element. This way can’t hide your page, so it only lists faults, including in parts that are not showing.</p><label for="src"><b>Your page’s code</b></label><textarea id="src" rows="7" spellcheck="false"></textarea><p><button class="btn" id="chk">Check this code</button></p><div id="out" aria-live="polite"></div></div></details>
+ <div class="after">
+  <div><h3>Nothing is sent to us</h3><p>The test runs inside your own browser tab. We never see your site.</p></div>
+  <div><h3>No AI, no cost</h3><p>It uses fixed checks, so you can run it as often as you like.</p></div>
+  <div><h3>What it can’t do</h3><p>It finds common faults, not all of them. Only you know the right name for a picture button.</p></div>
+ </div>
+</section>
+
+<section class="view wrap" id="v-records" hidden>
+ <h1>Every step the AI took, on record</h1>
+ <p class="lead">Compare the two shops, then press any step to see what the AI did and heard. Red means the shop gave it no name, no answer or nothing found.</p>
+ <div class="bar"><div class="seg" role="group" aria-label="Which record"><button data-r="broken">Broken shop</button><button data-r="fixed">Fixed shop</button></div><p class="note" id="rnote"></p></div>
+ <div class="figs" id="figs"></div>
+ <div class="key"><span style="--c:var(--blue)">The shop answered clearly</span><span style="--c:var(--red)">No name, no answer or nothing found</span></div>
+ <div class="rec"><div class="spans" id="spans"></div><div class="det" id="det" aria-live="polite"></div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><p><b>What this can't tell you.</b> An AI is not a blind person, and one try with the shop hidden is not a blind person's daily life. Use this to find problems early, then test with people who use screen readers.</p><p class="note">Built for the Sentry Agent Tracing Challenge on DEV. Set in Atkinson Hyperlegible, a typeface the Braille Institute made for readers with low vision.</p></div></footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "eyes-closed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Use a website by listening, find what is broken, and fix it. An AI shopper does the same job, with every step recorded in Sentry.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "agent": "node --env-file=.env agent/run.mjs",
+    "runs": "node scripts/build-runs.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node --test test/smoke/*.test.mjs",
+    "check": "bash scripts/check.sh"
+  }
+}
