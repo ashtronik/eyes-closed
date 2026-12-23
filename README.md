@@ -52,7 +52,7 @@ There is no Sentry package here. `agent/sentry.mjs` builds the spans and sends t
 - The checker finds common faults, not all of them. It does not look inside frames.
 - The broken shop can be finished by luck. We never say it is impossible.
 - Few AI tries have been made. The site shows the count of every finished try, good or bad.
-- The practice-site result on the Watch page (3 of 3 on the fixed version, 0 of 3 on the broken one, `evidence/`) came after four earlier setups that also failed on the fixed version.
+- The practice-site result on the Watch page (`evidence/`) is weak. On the fixed version the AI finished 3 of 3 tries in 6 steps each. On the broken version none of 3 had finished after 12 or 13 steps, but those tries were cut off when our free AI calls ran out, so we can't say they never would have. Four earlier setups also failed on the fixed version.
 - The bookmark button needs a computer. It was tested in Chromium, not in Safari or Firefox.
 
 ## Not built yet
