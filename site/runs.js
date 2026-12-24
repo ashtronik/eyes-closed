@@ -1,32 +1,33 @@
 // Made by "npm run runs" from the files in runs/. Don't edit by hand.
 export const RUNS = {
  "broken": {
-  "at": "2026-12-23T15:45:21.887Z",
+  "at": "2026-12-24T09:55:10.403Z",
   "model": "qwen/qwen3.8-27b",
-  "end": "stopped at our limit of 19 calls",
+  "end": "stopped at our limit of 25 calls",
   "bought": null,
-  "calls": 19,
-  "tokens": 22020,
-  "traceId": "a6d95649cabdd93c3f2701814b8ac6a1",
-  "tries": 2,
+  "calls": 25,
+  "tokens": 33182,
+  "traceId": "d77cdae3ac9b89974282558ba66fadd0",
+  "tries": 3,
   "won": 0,
   "limits": [
    19,
-   19
+   19,
+   25
   ],
   "steps": [
    {
     "key": "find",
     "text": "mug",
     "heard": "Stoneware mug (match 1 of 1)",
-    "ms": 1131,
+    "ms": 5963,
     "input": 595,
     "output": 37
    },
    {
     "key": "enter",
     "heard": "(silence)",
-    "ms": 743,
+    "ms": 8893,
     "input": 661,
     "output": 25
    },
@@ -34,7 +35,7 @@ export const RUNS = {
     "key": "down",
     "heard": "IMG_4471, image | $18 | Color | radio button, selected, 1 of 3 | radio button, not selected, 2 of 3 | radio button, not selected, 3 of 3 | Size | Small, radio button, selected, 1 of 2",
     "bad": "No name",
-    "ms": 802,
+    "ms": 13502,
     "input": 707,
     "output": 25
    },
@@ -43,7 +44,7 @@ export const RUNS = {
     "text": "blue",
     "heard": "\"blue\" not found on this page",
     "bad": "Not found",
-    "ms": 850,
+    "ms": 16659,
     "input": 813,
     "output": 36
    },
@@ -51,7 +52,7 @@ export const RUNS = {
     "key": "down",
     "heard": "Large, radio button, not selected, 2 of 2 | button | button | End of page",
     "bad": "No name",
-    "ms": 795,
+    "ms": 3567,
     "input": 874,
     "output": 25
    },
@@ -59,35 +60,35 @@ export const RUNS = {
     "key": "up",
     "heard": "button",
     "bad": "No name",
-    "ms": 787,
+    "ms": 1678,
     "input": 937,
     "output": 25
    },
    {
     "key": "up",
     "heard": "Large, radio button, not selected, 2 of 2",
-    "ms": 911,
+    "ms": 2052,
     "input": 980,
     "output": 25
    },
    {
     "key": "enter",
     "heard": "Large, radio button, selected, 2 of 2",
-    "ms": 885,
+    "ms": 694,
     "input": 1035,
     "output": 25
    },
    {
     "key": "up",
     "heard": "Small, radio button, not selected, 1 of 2",
-    "ms": 2350,
+    "ms": 640,
     "input": 1089,
     "output": 25
    },
    {
     "key": "up",
     "heard": "Size",
-    "ms": 870,
+    "ms": 812,
     "input": 1144,
     "output": 25
    },
@@ -95,7 +96,7 @@ export const RUNS = {
     "key": "up",
     "heard": "radio button, not selected, 3 of 3",
     "bad": "No name",
-    "ms": 820,
+    "ms": 6634,
     "input": 1187,
     "output": 25
    },
@@ -103,23 +104,23 @@ export const RUNS = {
     "key": "up",
     "heard": "radio button, not selected, 2 of 3",
     "bad": "No name",
-    "ms": 804,
+    "ms": 802,
     "input": 1240,
     "output": 25
    },
    {
-    "key": "enter",
-    "heard": "radio button, selected, 2 of 3",
+    "key": "up",
+    "heard": "radio button, selected, 1 of 3",
     "bad": "No name",
-    "ms": 1007,
+    "ms": 694,
     "input": 1293,
     "output": 25
    },
    {
     "key": "down",
-    "heard": "radio button, not selected, 3 of 3 | Size | Small, radio button, not selected, 1 of 2 | Large, radio button, selected, 2 of 2 | button | button | End of page",
+    "heard": "radio button, not selected, 2 of 3 | radio button, not selected, 3 of 3 | Size | Small, radio button, not selected, 1 of 2 | Large, radio button, selected, 2 of 2 | button | button | End of page",
     "bad": "No name",
-    "ms": 908,
+    "ms": 1359,
     "input": 1345,
     "output": 25
    },
@@ -127,40 +128,81 @@ export const RUNS = {
     "key": "up",
     "heard": "button",
     "bad": "No name",
-    "ms": 1070,
-    "input": 1435,
-    "output": 25
-   },
-   {
-    "key": "enter",
-    "heard": "(silence)",
-    "bad": "Silence",
-    "ms": 965,
-    "input": 1478,
-    "output": 25
-   },
-   {
-    "key": "down",
-    "heard": "button | End of page",
-    "bad": "No name",
-    "ms": 1475,
-    "input": 1524,
+    "ms": 571,
+    "input": 1447,
     "output": 25
    },
    {
     "key": "up",
-    "heard": "button",
-    "bad": "No name",
-    "ms": 1874,
-    "input": 1571,
+    "heard": "Large, radio button, selected, 2 of 2",
+    "ms": 679,
+    "input": 1490,
     "output": 25
    },
    {
-    "key": "enter",
-    "heard": "(silence)",
-    "bad": "Silence",
-    "ms": 1460,
-    "input": 1614,
+    "key": "up",
+    "heard": "Small, radio button, not selected, 1 of 2",
+    "ms": 2391,
+    "input": 1544,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "Size",
+    "ms": 775,
+    "input": 1599,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "radio button, not selected, 3 of 3",
+    "bad": "No name",
+    "ms": 623,
+    "input": 1642,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "radio button, not selected, 2 of 3",
+    "bad": "No name",
+    "ms": 650,
+    "input": 1695,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "radio button, selected, 1 of 3",
+    "bad": "No name",
+    "ms": 761,
+    "input": 1748,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "Color",
+    "ms": 607,
+    "input": 1800,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "$18",
+    "ms": 513,
+    "input": 1843,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "IMG_4471, image",
+    "ms": 2238,
+    "input": 1888,
+    "output": 25
+   },
+   {
+    "key": "up",
+    "heard": "Stoneware mug",
+    "ms": 1004,
+    "input": 1938,
     "output": 25
    }
   ]

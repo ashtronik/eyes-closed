@@ -35,7 +35,7 @@ npm run runs                     # puts the new runs on the site
 There is no Sentry package here. `agent/sentry.mjs` builds the spans and sends them to Sentry directly.
 
 - One shopping trip is one trace: an `invoke_agent` span, with a `chat` span and an `execute_tool` span for each step (`agent/run.mjs`, `shopOnce`).
-- **When the shop fails the shopper, the tool call is marked as an error**: `no_name`, `silence` or `not_found` (`fault` in `site/shop.js`). This is our choice. The key press itself worked, but the person got no usable answer. So the tool errors in Sentry are the shop's faults, and the tokens on those steps are what the bad design cost.
+- **When the shop fails the shopper, the tool call is marked as an error**: `no_name`, `silence` or `not_found` (`fault` in `site/shop.js`). This is our choice. The key press itself worked, but the shop left out something the shopper needed. So the tool errors in Sentry are the shop's faults, and the tokens on those steps are what the bad design cost.
 - If the AI presses something that is plain text, that is the AI's slip, and it is not counted against the shop.
 - Every trace is saved on disk before it is sent, so a bad connection loses nothing.
 
