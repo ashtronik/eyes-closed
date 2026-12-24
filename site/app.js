@@ -144,7 +144,7 @@ const txt=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.cla
 $('#chk').onclick=()=>{const o=$('#out'),c=$('#src').value.trim();if(!c)return o.replaceChildren(txt('p','Paste your page’s code first.'));
  const r=tester(null,c),n=r.groups.reduce((a,g)=>a+g.list.length,0);
  if(r.items<3&&!n)return o.replaceChildren(txt('p','We found almost nothing to check. Copy the code from Inspect, not from View source.'));
- const b=txt('button','Copy for my AI helper','btn go');b.style.justifySelf='start';b.onclick=async()=>{try{await navigator.clipboard.writeText(r.brief);b.textContent='Copied. Paste it to your AI'}catch{const t=document.createElement('textarea');t.id='src2';t.rows=7;t.readOnly=true;t.value=r.brief;t.setAttribute('aria-label','Copy this text');t.style.cssText='width:100%;font:inherit;padding:12px';b.replaceWith(t);t.focus();t.select()}};
+ const b=txt('button','Copy for my AI helper','btn go');b.style.justifySelf='start';b.onclick=async()=>{try{await navigator.clipboard.writeText(r.brief);b.textContent='Copied. Paste it into your AI'}catch{const t=document.createElement('textarea');t.id='src2';t.rows=7;t.readOnly=true;t.value=r.brief;t.setAttribute('aria-label','Copy this text');t.style.cssText='width:100%;font:inherit;padding:12px';b.replaceWith(t);t.focus();t.select()}};
  o.replaceChildren(txt('h2',n?`${n} ${n===1?'thing':'things'} to fix`:'No faults of the kinds we check'),...(n?[b]:[]),...r.groups.map(g=>{const x=document.createElement('section');x.append(txt('h3',g.title+(g.list.length>1?` (${g.list.length} like this)`:'')),txt('p',g.why),...(g.fix[0]?[txt('pre',g.fix[0])]:[]),txt('pre',g.fix[1],'g'));return x}))};
 
 /* ---------- pages ---------- */
