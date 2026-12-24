@@ -2,6 +2,8 @@
 
 Try to buy a mug by listening, the way many blind people shop. Then run the same test on your own website and see what to fix.
 
+**Live site:** https://eyesclosedtest.vercel.app
+
 **The problem.** In February 2026, WebAIM checked the home pages of the top one million websites. 30.6% had buttons with no name, and 51% had form boxes with no label ([The WebAIM Million](https://webaim.org/projects/million/)). A screen reader just says "button". People who can see the page never notice.
 
 ## What it does
